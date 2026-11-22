@@ -1,9 +1,8 @@
 """
 Script maestro para compilar y actualizar el CV y el Portfolio de Mario Ascaso Vicente.
+- Sincroniza index.html con portfolio.html
 - Genera CV_Mario_Ascaso_Vicente.pdf (1 página estricta) a partir de cv.html
 - Genera CV_Mario_Ascaso_Vicente.docx a partir del PDF
-- Genera Portfolio_Mario_Ascaso_Vicente.pdf (3 páginas) a partir de portfolio_pdf.html
-- Sincroniza index.html con portfolio.html
 """
 import os
 import shutil
@@ -24,8 +23,6 @@ def build():
     
     portfolio_html = os.path.join(BASE_DIR, "portfolio.html")
     portfolio_index = os.path.join(BASE_DIR, "index.html")
-    portfolio_pdf_html = os.path.join(BASE_DIR, "portfolio_pdf.html")
-    portfolio_pdf = os.path.join(BASE_DIR, "Portfolio_Mario_Ascaso_Vicente.pdf")
 
     # 1. Sincronizar index.html
     if os.path.exists(portfolio_html):
@@ -52,28 +49,10 @@ def build():
             doc = pymupdf.open(cv_pdf)
             print(f"✓ CV_Mario_Ascaso_Vicente.pdf generado: {len(doc)} página(s)")
             doc.close()
-        
-        # 3. Compilar Portfolio PDF
-        if os.path.exists(portfolio_pdf_html):
-            print("Compilando Portfolio PDF...")
-            page = browser.new_page()
-            page.goto(f"file://{os.path.abspath(portfolio_pdf_html)}")
-            page.wait_for_timeout(800)
-            page.pdf(
-                path=portfolio_pdf,
-                format="A4",
-                print_background=True,
-                margin={"top": "0px", "right": "0px", "bottom": "0px", "left": "0px"}
-            )
-            page.close()
-            
-            doc = pymupdf.open(portfolio_pdf)
-            print(f"✓ Portfolio_Mario_Ascaso_Vicente.pdf generado: {len(doc)} página(s)")
-            doc.close()
             
         browser.close()
 
-    # 4. Convertir CV a DOCX
+    # 3. Convertir CV a DOCX
     if os.path.exists(cv_pdf):
         print("Sincronizando CV Word (DOCX)...")
         try:
