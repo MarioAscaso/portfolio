@@ -15,13 +15,17 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 def build():
     print("=" * 60)
-    print("Iniciando compilación de CV y Portfolio...")
+    print("Iniciando compilación de CV...")
     print("=" * 60)
     
     cv_html = os.path.join(BASE_DIR, "cv.html")
     cv_pdf_primary = os.path.join(BASE_DIR, "CV_Mario_Ascaso_Vicente.pdf")
     cv_pdf_temp = os.path.join(BASE_DIR, "temp_build_cv.pdf")
-    cv_pdf_actualizado = os.path.join(BASE_DIR, "CV_Mario_Ascaso_Vicente_Actualizado.pdf")
+    candidates = [
+        cv_pdf_primary,
+        os.path.join(BASE_DIR, "CV_Mario_Ascaso_Vicente_Actualizado.pdf"),
+        os.path.join(BASE_DIR, "CV_Mario_Ascaso_Vicente_Final.pdf")
+    ]
     cv_docx = os.path.join(BASE_DIR, "CV_Mario_Ascaso_Vicente.docx")
     
     portfolio_html = os.path.join(BASE_DIR, "portfolio.html")
@@ -32,7 +36,7 @@ def build():
         shutil.copyfile(portfolio_html, portfolio_index)
         print("✓ index.html sincronizado con portfolio.html")
 
-    pdf_source_for_docx = None
+    pdf_target_used = None
 
     # 2. Compilar CV PDF con Playwright
     if os.path.exists(cv_html):
@@ -51,28 +55,29 @@ def build():
             page.close()
             browser.close()
 
-        # Intentar actualizar el archivo principal
-        try:
-            shutil.copyfile(cv_pdf_temp, cv_pdf_primary)
-            os.remove(cv_pdf_temp)
-            pdf_source_for_docx = cv_pdf_primary
-            print("✓ CV_Mario_Ascaso_Vicente.pdf actualizado correctamente.")
-        except PermissionError:
-            print("⚠️ CV_Mario_Ascaso_Vicente.pdf está abierto en Adobe Acrobat.")
-            shutil.copyfile(cv_pdf_temp, cv_pdf_actualizado)
-            os.remove(cv_pdf_temp)
-            pdf_source_for_docx = cv_pdf_actualizado
-            print("✓ Guardado como CV_Mario_Ascaso_Vicente_Actualizado.pdf temporalmente.")
+        # Intentar escribir en el primer archivo disponible que no esté bloqueado
+        for cand in candidates:
+            try:
+                shutil.copyfile(cv_pdf_temp, cand)
+                pdf_target_used = cand
+                print(f"✓ Guardado con éxito en: {os.path.basename(cand)}")
+                break
+            except PermissionError:
+                print(f"⚠️ {os.path.basename(cand)} está abierto en Adobe Acrobat (bloqueado).")
 
-        doc = pymupdf.open(pdf_source_for_docx)
-        print(f"✓ Verificación de maquetación: {len(doc)} página(s) estricta(s).")
-        doc.close()
+        if os.path.exists(cv_pdf_temp):
+            os.remove(cv_pdf_temp)
+
+        if pdf_target_used:
+            doc = pymupdf.open(pdf_target_used)
+            print(f"✓ Verificación de maquetación: {len(doc)} página(s) estricta(s).")
+            doc.close()
 
     # 3. Convertir CV a DOCX
-    if pdf_source_for_docx and os.path.exists(pdf_source_for_docx):
+    if pdf_target_used and os.path.exists(pdf_target_used):
         print("Sincronizando CV Word (DOCX)...")
         try:
-            cv_conv = Converter(pdf_source_for_docx)
+            cv_conv = Converter(pdf_target_used)
             cv_conv.convert(cv_docx, start=0, end=None)
             cv_conv.close()
             print("✓ CV_Mario_Ascaso_Vicente.docx actualizado.")
@@ -82,6 +87,7 @@ def build():
     print("=" * 60)
     print("Compilación finalizada.")
     print("=" * 60)
+    return pdf_target_used
 
 if __name__ == "__main__":
     build()
