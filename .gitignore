@@ -1,0 +1,10 @@
+# Private personal document
+Numero de afiliacion a la Seguridad Social. Resolucion.pdf
+
+# Local python caches
+__pycache__/
+*.pyc
+
+# OS metadata
+.DS_Store
+Thumbs.db
