@@ -300,6 +300,45 @@
             box-shadow: 0 16px 40px rgba(56, 189, 248, 0.15);
         }
 
+        /* Featured Priority #1 Card (Spans Full Row on Desktop) */
+        .card.featured-card {
+            grid-column: 1 / -1;
+            flex-direction: row;
+            border: 1px solid rgba(56, 189, 248, 0.55);
+            background: linear-gradient(135deg, #0f1b33 0%, #151f32 55%, #0c1629 100%);
+            box-shadow: 0 14px 44px rgba(14, 165, 233, 0.22);
+        }
+        .card.featured-card .video-wrapper {
+            width: 58%;
+            flex-shrink: 0;
+            aspect-ratio: 16 / 9;
+        }
+        .card.featured-card .card-body {
+            width: 42%;
+            padding: 26px 28px;
+            justify-content: center;
+        }
+        .card.featured-card .card-title {
+            font-size: 24px;
+        }
+        @media (max-width: 960px) {
+            .card.featured-card {
+                grid-column: auto;
+                flex-direction: column;
+            }
+            .card.featured-card .video-wrapper {
+                width: 100%;
+                padding: 0;
+            }
+            .card.featured-card .card-body {
+                width: 100%;
+                padding: 18px 18px;
+            }
+            .card.featured-card .card-title {
+                font-size: 19px;
+            }
+        }
+
         /* Video Wrapper with Overlay Play Button */
         .video-wrapper {
             position: relative;
@@ -509,19 +548,19 @@
 
     <!-- Hero -->
     <section class="hero">
-        <div class="hero-badge">⚡ Disponible para Incorporación Inmediata • Madrid / Remoto</div>
+        <div class="hero-badge">⚡ Disponible para Incorporación Inmediata • Microsoft AI-901 • Madrid / Remoto</div>
         <h1>Full-Stack Developer, QA Automation & AI Specialist</h1>
-        <p>Graduado en Desarrollo de Aplicaciones Web (DAW) con especialización en orquestación de agentes de IA, arquitecturas backend Spring Boot & Python, y suites integrales de QA. A continuación puedes ver y escuchar los <strong>tráilers cinematográficos</strong> de cada proyecto real.</p>
+        <p>Graduado en Desarrollo de Aplicaciones Web (DAW) con certificación oficial <strong>Microsoft Azure AI Fundamentals (AI-901)</strong>, especialización en orquestación de agentes de IA, arquitecturas Next.js, Spring Boot & Python, y suites integrales de QA. A continuación puedes ver y escuchar los <strong>tráilers cinematográficos</strong> de cada proyecto real.</p>
         <div class="hero-actions">
             <a href="CV_Mario_Ascaso_Vicente.pdf" target="_blank" class="btn-primary">📄 Ver CV (1 Página)</a>
             <a href="https://github.com/MarioAscaso" target="_blank" class="btn-secondary">🔗 GitHub (@MarioAscaso)</a>
-            <a href="mailto:marioascaso7@gmail.com" class="btn-secondary">✉️ Contactar</a>
+            <a href="mailto:ascasovicentemario@gmail.com" class="btn-secondary">✉️ Contactar</a>
         </div>
     </section>
 
     <!-- Filter Buttons -->
     <div class="filters">
-        <button class="filter-btn active" data-filter="all">Todos los Tráilers (6)</button>
+        <button class="filter-btn active" data-filter="all">Todos los Tráilers (7)</button>
         <button class="filter-btn" data-filter="ai">🤖 Inteligencia Artificial</button>
         <button class="filter-btn" data-filter="fullstack">💻 Desarrollo Full-Stack</button>
         <button class="filter-btn" data-filter="qa">🧪 QA & Testing</button>
@@ -530,7 +569,45 @@
     <!-- 2-COLUMN PROJECTS GRID -->
     <section class="projects-grid">
 
-        <!-- CARD 1: Casino Online (TFG) -->
+        <!-- CARD 1 (FEATURED PRIORITY): KronOS Studio -->
+        <div class="card featured-card" data-category="ai fullstack">
+            <div class="video-wrapper">
+                <video id="vid-kronos" controls playsinline webkit-playsinline poster="videos/posters/poster_kronos.jpg" preload="none">
+                    <source src="videos/Demo_KronOS_Studio.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-overlay">
+                    <div class="play-btn-circle">
+                        <svg class="play-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <span class="play-btn-text">Ver Tráiler Principal</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="card-header-top">
+                    <span class="category-pill pill-fullstack">Proyecto Principal • SaaS & IA</span>
+                    <span style="font-size: 11px; color: var(--accent-blue); font-weight: 800;">★ Destacado #1</span>
+                </div>
+                <h3 class="card-title">1. KronOS — Plataforma Web &amp; Arquitectura Multi-Agente IA</h3>
+                <p class="card-desc">
+                    Plataforma SaaS 100% personalizada sin plantillas: landing inmersiva estilo Apple con <em>scrollytelling</em> GSAP, comparador interactivo Antes/Después, configurador de demos dinámicas por sector, simulador ROI, agente IA conversacional de reservas 24/7 (API REST / Gemini) y Centro de Mando CRM con 6 agentes IA especializados.
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-pill">Next.js 15</span>
+                    <span class="tech-pill">React 19</span>
+                    <span class="tech-pill">TypeScript</span>
+                    <span class="tech-pill">Tailwind CSS 4</span>
+                    <span class="tech-pill">GSAP / Lenis</span>
+                    <span class="tech-pill">Gemini IA</span>
+                    <span class="tech-pill">6 Agentes IA</span>
+                </div>
+                <div class="card-footer">
+                    <button type="button" class="btn-play-trigger" onclick="playCardVideo('vid-kronos')">🎬 Ver Tráiler Demo</button>
+                    <a href="https://github.com/MarioAscaso/kronos-madrid" target="_blank" class="card-link">🔗 Código en GitHub</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARD 2: Casino Online (TFG) -->
         <div class="card" data-category="fullstack">
             <div class="video-wrapper">
                 <video id="vid-casino" controls playsinline webkit-playsinline poster="videos/posters/poster_2.jpg" preload="none">
@@ -548,7 +625,7 @@
                     <span class="category-pill pill-tfg">Trabajo Fin de Grado • DAW</span>
                     <span style="font-size: 11px; color: var(--accent-amber); font-weight: 700;">🎰 Aplicación Real TFG</span>
                 </div>
-                <h3 class="card-title">1. Plataforma de Casino Online (TFG)</h3>
+                <h3 class="card-title">2. Plataforma de Casino Online (TFG)</h3>
                 <p class="card-desc">
                     Plataforma web completa desarrollada como TFG: Lobby interactivo, Ruleta Europea con mesa de paño y física de giro, tragaperras Slots 777 con tabla de premios Jackpot, y panel de usuario con métricas y gráficas en Chart.js.
                 </p>
@@ -585,7 +662,7 @@
                     <span class="category-pill pill-ai">Bootcamp Inteligencia Artificial</span>
                     <span style="font-size: 11px; color: var(--accent-green); font-weight: 700;">🤖 Sistema Multi-Agente</span>
                 </div>
-                <h3 class="card-title">2. Auditor Financiero Autónomo</h3>
+                <h3 class="card-title">3. Auditor Financiero Autónomo</h3>
                 <p class="card-desc">
                     Ecosistema multi-agente con LLMs coordinados: un Agente Planificador descompone cuentas contables, un Agente Extractor computa ratios de solvencia y EBITDA, y un Agente de Compliance valida normativas y genera dictámenes formales.
                 </p>
@@ -622,7 +699,7 @@
                     <span class="category-pill pill-qa">Full-Stack & QA Lead</span>
                     <span style="font-size: 11px; color: var(--accent-green); font-weight: 700;">🧪 QA Suite Integrada</span>
                 </div>
-                <h3 class="card-title">3. MiniJira: Gestión Ágil & QA Suite</h3>
+                <h3 class="card-title">4. MiniJira: Gestión Ágil & QA Suite</h3>
                 <p class="card-desc">
                     Suite ágil completa inspirada en Jira: Tablero Kanban para gestión de historias de usuario, módulo de casos de prueba manuales y automatizados, ciclos de ejecución y seguimiento del ciclo de vida de defectos.
                 </p>
@@ -659,7 +736,7 @@
                     <span class="category-pill pill-fullstack">Finanzas & Contabilidad</span>
                     <span style="font-size: 11px; color: var(--accent-blue); font-weight: 700;">💼 Balances & Calendario</span>
                 </div>
-                <h3 class="card-title">4. Expense & Income Manager</h3>
+                <h3 class="card-title">5. Expense & Income Manager</h3>
                 <p class="card-desc">
                     Gestor financiero web: registro de transacciones con subida de justificantes, calendario mensual dinámico con balances en tiempo real, categorización de ingresos/gastos y arquitectura basada en Spring Boot y JPA.
                 </p>
@@ -695,7 +772,7 @@
                     <span class="category-pill pill-qa">Testing de Servicios Web</span>
                     <span style="font-size: 11px; color: var(--accent-green); font-weight: 700;">🛠️ Validación REST</span>
                 </div>
-                <h3 class="card-title">5. DAW Postman Clone (API Client)</h3>
+                <h3 class="card-title">6. DAW Postman Clone (API Client)</h3>
                 <p class="card-desc">
                     Cliente de pruebas de APIs REST: constructor de peticiones HTTP (GET, POST, PUT, DELETE), gestor de cabeceras y parámetros, formateador JSON con resaltado de sintaxis e inspección de códigos de estado y tiempos de respuesta.
                 </p>
@@ -731,7 +808,7 @@
                     <span class="category-pill pill-fullstack">Microservicios & Geodatos</span>
                     <span style="font-size: 11px; color: var(--accent-blue); font-weight: 700;">⛅ Consumo Multi-API</span>
                 </div>
-                <h3 class="card-title">6. Weather & Geolocation API</h3>
+                <h3 class="card-title">7. Weather & Geolocation API</h3>
                 <p class="card-desc">
                     Microservicio asíncrono que orquesta llamadas a proveedores meteorológicos y geográficos (OpenWeather y GeoApify): autocompletado de ciudades, caché de resultados y visualización modular de pronósticos climáticos.
                 </p>
