@@ -143,6 +143,15 @@
             column-gap: 26px;
             row-gap: 6px;
         }
+        .two-col-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 26px;
+            margin-bottom: 10px;
+        }
+        .two-col-sections .section {
+            margin-bottom: 0;
+        }
         .skills-grid div {
             margin-bottom: 0;
         }
@@ -197,16 +206,35 @@
         </div>
     </div>
 
-    <div class="section">
-        <h2 class="section-title">CERTIFICACIONES Y FORMACIÓN EN IA</h2>
-        <hr class="section-divider">
-
-        <div class="item">
-            <div class="item-header">
-                <div><span class="item-title">Microsoft Certified: Azure AI Fundamentals (AI-901)</span> <span class="item-subtitle">| Microsoft</span></div>
-                <div class="item-date">2026</div>
+    <div class="two-col-sections">
+        <div class="section">
+            <h2 class="section-title">CERTIFICACIONES</h2>
+            <hr class="section-divider">
+            <div class="item" style="margin-bottom: 0;">
+                <div class="item-header">
+                    <span class="item-title">Azure AI Fundamentals (AI-901)</span>
+                    <span class="item-date">2026</span>
+                </div>
+                <div class="item-subtitle">Microsoft Certified</div>
             </div>
         </div>
+
+        <div class="section">
+            <h2 class="section-title">APPLIED SKILLS</h2>
+            <hr class="section-divider">
+            <div class="item" style="margin-bottom: 0;">
+                <div class="item-header">
+                    <span class="item-title">Desarrollo de agentes en Microsoft Foundry</span>
+                    <span class="item-date">Dic 2026</span>
+                </div>
+                <div class="item-subtitle">Microsoft Applied Skills (Verificable en línea)</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">FORMACIÓN EN INTELIGENCIA ARTIFICIAL Y EXTRACURRICULAR</h2>
+        <hr class="section-divider">
         
         <div class="item">
             <div class="item-header">
@@ -256,7 +284,7 @@
                 <p style="margin-bottom: 0;"><strong>QA y Automatización:</strong> Selenium WebDriver, SonarQube, Jenkins</p>
             </div>
             <div>
-                <p><strong>Inteligencia Artificial:</strong> Azure AI (AI-901), Agentes IA, LLMs, RAG</p>
+                <p><strong>Inteligencia Artificial:</strong> Azure AI, Microsoft Foundry, Agentes, LLMs, RAG</p>
                 <p><strong>Herramientas:</strong> Git, Scrum, Kanban, Matplotlib, Jira, Vercel</p>
                 <p style="margin-bottom: 0;"><strong>Idiomas:</strong> Inglés (C1), Español (Nativo)</p>
             </div>
